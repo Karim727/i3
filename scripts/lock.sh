@@ -9,6 +9,13 @@ THEME_FILE="${HOME}/.config/i3/themes/current.sh"
 [ -r "$THEME_FILE" ] && . "$THEME_FILE"
 _BG="${THEME_BG:-#1e1e2e}"
 LOCK_OPTS=(-c "${_BG#\#}" -k -e -f)
+LOCK_BG_SCRIPT="${HOME}/.config/i3/scripts/lock-bg.py"
+if [[ -x "$LOCK_BG_SCRIPT" ]]; then
+    LOCK_IMG=$("$LOCK_BG_SCRIPT" 2>/dev/null || true)
+    if [[ -n "$LOCK_IMG" && -s "$LOCK_IMG" ]]; then
+        LOCK_OPTS+=(-i "$LOCK_IMG")
+    fi
+fi
 UID_NUM="${UID:-$(id -u)}"
 
 is_locked() {

@@ -11,6 +11,7 @@ BLOCK_SIGNAL=3
 
 refresh_block() {
     pkill "-RTMIN+${BLOCK_SIGNAL}" i3blocks 2>/dev/null || true
+    command -v polybar-msg >/dev/null 2>&1 && polybar-msg action "#bluetooth.hook.0" >/dev/null 2>&1 || true
 }
 
 notify_bt() {
@@ -203,6 +204,7 @@ open_menu() {
 }
 
 print_status() {
+    local polybar_mode="${1:-0}"
     local status_line state count first_name bat
     if command -v busctl >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
         status_line=$(
@@ -245,45 +247,71 @@ print_status() {
     IFS=$'\t' read -r state count first_name bat <<< "$status_line"
 
     if [[ "$state" == "NONE" ]]; then
-        echo "BT N/A"
-        echo "BT N/A"
-        echo "${THEME_MUTED:-#6c7086}"
+        if (( polybar_mode == 1 )); then
+            printf '%%{F%s}󰂲 N/A%%{F-}\n' "${THEME_MUTED:-#6c7086}"
+        else
+            echo "BT N/A"
+            echo "BT N/A"
+            echo "${THEME_MUTED:-#6c7086}"
+        fi
         return 0
     fi
 
     if [[ "$state" == "OFF" ]] || is_soft_blocked; then
-        echo "BT off"
-        echo "BT off"
-        echo "${THEME_MUTED:-#6c7086}"
+        if (( polybar_mode == 1 )); then
+            printf '%%{F%s}󰂲 off%%{F-}\n' "${THEME_MUTED:-#6c7086}"
+        else
+            echo "BT off"
+            echo "BT off"
+            echo "${THEME_MUTED:-#6c7086}"
+        fi
         return 0
     fi
 
     if [[ "$state" == "CONN" ]]; then
-        local label="BT ${first_name}"
+        local label="${first_name}"
         if [[ -n "$bat" ]]; then
             label="${label} ${bat}%"
         fi
         if (( count > 1 )); then
             label="${label} (+$((count - 1)))"
         fi
-        echo "$label"
-        echo "$label"
-        echo "${THEME_GREEN:-#a6e3a1}"
+        if (( polybar_mode == 1 )); then
+            printf '%%{F%s}󰂱 %s%%{F-}\n' "${THEME_GREEN:-#a6e3a1}" "$label"
+        else
+            echo "BT ${label}"
+            echo "BT ${label}"
+            echo "${THEME_GREEN:-#a6e3a1}"
+        fi
     else
-        echo "BT on"
-        echo "BT on"
-        echo "${THEME_FG:-#cdd6f4}"
+        if (( polybar_mode == 1 )); then
+            printf '%%{F%s}󰂯 on%%{F-}\n' "${THEME_FG:-#cdd6f4}"
+        else
+            echo "BT on"
+            echo "BT on"
+            echo "${THEME_FG:-#cdd6f4}"
+        fi
     fi
 }
 
-if [[ "${1:-}" == "--menu" ]]; then
-    open_menu >/dev/null 2>&1 &
-    exit 0
-fi
+case "${1:-}" in
+    --menu)
+        open_menu >/dev/null 2>&1 &
+        exit 0
+        ;;
+    --toggle-power)
+        toggle_power >/dev/null 2>&1
+        exit 0
+        ;;
+    --polybar)
+        print_status 1
+        exit 0
+        ;;
+esac
 
 case "${BLOCK_BUTTON:-}" in
     1) open_menu >/dev/null 2>&1 & ;;
     3) toggle_power >/dev/null 2>&1 ;;
 esac
 
-print_status
+print_status 0

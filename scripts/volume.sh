@@ -12,6 +12,7 @@ BLOCK_SIGNAL=1
 
 refresh_block() {
     pkill "-RTMIN+${BLOCK_SIGNAL}" i3blocks 2>/dev/null || true
+    command -v polybar-msg >/dev/null 2>&1 && polybar-msg action "#volume.hook.0" >/dev/null 2>&1 || true
 }
 
 send_volume_osd() {
@@ -275,10 +276,25 @@ if (( mics_muted == 1 )); then
 fi
 
 if (( is_sink_muted == 1 )); then
-    echo "Vol muted (${pct}%)${mic_suffix}"
-    echo "Vol muted${mic_suffix}"
-    echo "${THEME_YELLOW:-#f9e2af}"
+    if [[ "${1:-}" == "--polybar" ]]; then
+        printf '%%{F%s}󰝟 %s%%%s%%{F-}\n' "${THEME_YELLOW:-#f9e2af}" "$pct" "$mic_suffix"
+    else
+        echo "Vol muted (${pct}%)${mic_suffix}"
+        echo "Vol muted${mic_suffix}"
+        echo "${THEME_YELLOW:-#f9e2af}"
+    fi
 else
-    echo "Vol ${pct}%${mic_suffix}"
-    echo "Vol ${pct}%${mic_suffix}"
+    if [[ "${1:-}" == "--polybar" ]]; then
+        if (( pct == 0 )); then
+            vicon="󰕿"
+        elif (( pct < 50 )); then
+            vicon="󰖀"
+        else
+            vicon="󰕾"
+        fi
+        echo "${vicon} ${pct}%${mic_suffix}"
+    else
+        echo "Vol ${pct}%${mic_suffix}"
+        echo "Vol ${pct}%${mic_suffix}"
+    fi
 fi

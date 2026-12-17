@@ -14,11 +14,19 @@ if [ -n "$line" ]; then
     raw=${line%.*}
     pct=$(( raw * 100 / 70 ))
     [ "$pct" -gt 100 ] && pct=100
-    echo "WiFi ${pct}%"
-    echo "WiFi ${pct}%"
-    echo "${THEME_GREEN:-#a6e3a1}"
+    if [ "${1:-}" = "--polybar" ]; then
+        printf '%%{F%s}󰖩 %s%%%%{F-}\n' "${THEME_GREEN:-#a6e3a1}" "$pct"
+    else
+        echo "WiFi ${pct}%"
+        echo "WiFi ${pct}%"
+        echo "${THEME_GREEN:-#a6e3a1}"
+    fi
 else
-    echo "WiFi down"
-    echo "WiFi down"
-    echo "${THEME_RED:-#f38ba8}"
+    if [ "${1:-}" = "--polybar" ]; then
+        printf '%%{F%s}󰖭 down%%{F-}\n' "${THEME_RED:-#f38ba8}"
+    else
+        echo "WiFi down"
+        echo "WiFi down"
+        echo "${THEME_RED:-#f38ba8}"
+    fi
 fi

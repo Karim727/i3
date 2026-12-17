@@ -10,6 +10,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import urllib.request
 
 URL = "https://timesprayer.com/en/prayer-times-in-cairo.html"
@@ -81,20 +82,26 @@ def fmt_delta(seconds: int, sign: str) -> str:
 
 
 def main() -> None:
+    polybar_mode = "--polybar" in sys.argv
+    notify_mode = "--notify" in sys.argv
+
     now = datetime.now()
     today = now.date()
     times = load_times(today.isoformat())
     if not times:
-        print("Salah N/A")
+        if not notify_mode:
+            print("󰥔 Salah N/A" if polybar_mode else "Salah N/A")
         return
 
-    if os.environ.get("BLOCK_BUTTON") == "1":
+    if notify_mode or os.environ.get("BLOCK_BUTTON") == "1":
         lines = [f"{name}: {times[name]}" for name in PRAYER_NAMES if name in times]
         subprocess.Popen(
             ["notify-send", "Cairo Prayer Times", "\n".join(lines)],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
+        if notify_mode:
+            return
 
     schedule = []
     for name in PRAYER_NAMES:
@@ -118,8 +125,11 @@ def main() -> None:
     from_prev = int((now - prev_p[1]).total_seconds())
 
     out = f"{next_p[0]} {fmt_delta(to_next, '-')} | {prev_p[0]} {fmt_delta(from_prev, '+')}"
-    print(out)
-    print(out)
+    if polybar_mode:
+        print(f"󰥔 {out}")
+    else:
+        print(out)
+        print(out)
 
 
 if __name__ == "__main__":

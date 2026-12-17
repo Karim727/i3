@@ -14,8 +14,10 @@ workspace_auto_back_and_forth yes
 # --- Appearance (minimal) ---
 default_border pixel 2
 default_floating_border pixel 2
-hide_edge_borders none
-for_window [class=".*"] border pixel 2
+hide_edge_borders smart
+gaps inner 6
+gaps outer 2
+smart_gaps on
 for_window [class="(?i)flameshot"] border none
 
 # Theme colors, root background, and bar colors are managed by ~/.config/i3/scripts/theme.sh
@@ -24,6 +26,7 @@ include ~/.config/i3/themes/current-i3.conf
 # --- Autostart & input/lock essentials ---
 exec_always --no-startup-id systemctl --user restart xdg-desktop-portal-gtk xdg-desktop-portal
 exec_always --no-startup-id autorandr --change --default laptop
+exec_always --no-startup-id ~/.config/i3/scripts/polybar.sh
 exec_always --no-startup-id ~/.config/i3/scripts/input.sh
 exec_always --no-startup-id ~/.config/i3/scripts/input-watch.py
 exec_always --no-startup-id xset s off +dpms dpms 0 0 0

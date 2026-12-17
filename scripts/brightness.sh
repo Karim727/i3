@@ -23,12 +23,14 @@ case "${1:-}" in
     --up)
         brightnessctl -q --class=backlight set +5%
         pkill -RTMIN+2 i3blocks 2>/dev/null || true
+        command -v polybar-msg >/dev/null 2>&1 && polybar-msg action "#brightness.hook.0" >/dev/null 2>&1 || true
         pct=$(get_pct) && send_osd "$pct"
         exit 0
         ;;
     --down)
         brightnessctl -q --class=backlight set 5%-
         pkill -RTMIN+2 i3blocks 2>/dev/null || true
+        command -v polybar-msg >/dev/null 2>&1 && polybar-msg action "#brightness.hook.0" >/dev/null 2>&1 || true
         pct=$(get_pct) && send_osd "$pct"
         exit 0
         ;;
@@ -40,8 +42,16 @@ case "${BLOCK_BUTTON:-}" in
 esac
 
 if pct=$(get_pct); then
-    echo "Bri ${pct}%"
-    echo "Bri ${pct}%"
+    if [ "${1:-}" = "--polybar" ]; then
+        echo "󰃠 ${pct}%"
+    else
+        echo "Bri ${pct}%"
+        echo "Bri ${pct}%"
+    fi
 else
-    echo "Bri N/A"
+    if [ "${1:-}" = "--polybar" ]; then
+        echo "󰃠 N/A"
+    else
+        echo "Bri N/A"
+    fi
 fi
