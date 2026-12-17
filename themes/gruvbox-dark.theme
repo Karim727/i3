@@ -1,0 +1,19 @@
+# Gruvbox Dark theme for i3, i3blocks, rofi, lockscreen, and Ptyxis
+THEME_ID="gruvbox-dark"
+THEME_NAME="Gruvbox Dark"
+
+THEME_BG="#282828"
+THEME_BG_ALT="#1d2021"
+THEME_SURFACE="#3c3836"
+THEME_SEPARATOR="#504945"
+
+THEME_FG="#ebdbb2"
+THEME_FG_INACTIVE="#d5c4a1"
+THEME_MUTED="#928374"
+
+THEME_ACCENT="#fabd2f"
+THEME_RED="#fb4934"
+THEME_GREEN="#b8bb26"
+THEME_YELLOW="#fabd2f"
+
+PTYXIS_PALETTE="Gruvbox"

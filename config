@@ -1,0 +1,209 @@
+# Minimal i3 config (v4)
+# Reference: https://i3wm.org/docs/userguide.html
+
+set $mod Mod4
+set $copyq ~/.config/i3/scripts/copyq.sh
+set $flameshot ~/.local/opt/flameshot/usr/bin/flameshot
+set $rofi_cfg ~/.config/i3/rofi.rasi
+
+font pango:AdwaitaMono Nerd Font 9
+
+# Pressing Super+<N> while already on workspace <N> cycles back to the previous workspace
+workspace_auto_back_and_forth yes
+
+# --- Appearance (minimal) ---
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders none
+for_window [class=".*"] border pixel 2
+for_window [class="(?i)flameshot"] border none
+
+# Theme colors, root background, and bar colors are managed by ~/.config/i3/scripts/theme.sh
+include ~/.config/i3/themes/current-i3.conf
+
+# --- Autostart & input/lock essentials ---
+exec_always --no-startup-id systemctl --user restart xdg-desktop-portal-gtk xdg-desktop-portal
+exec_always --no-startup-id autorandr --change --default laptop
+exec_always --no-startup-id ~/.config/i3/scripts/input.sh
+exec_always --no-startup-id ~/.config/i3/scripts/input-watch.py
+exec_always --no-startup-id xset s off +dpms dpms 0 0 0
+
+exec_always --no-startup-id sh -c 'xrdb -merge ~/.Xresources && xsetroot -cursor_name left_ptr'
+exec_always --no-startup-id dbus-update-activation-environment --systemd XCURSOR_THEME=Adwaita XCURSOR_SIZE=24
+exec --no-startup-id /usr/libexec/gsd-xsettings
+exec --no-startup-id /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
+exec --no-startup-id picom --config ~/.config/picom.conf -b
+# exec --no-startup-id plank
+exec_always --no-startup-id ~/.config/i3/scripts/start-xss-lock.sh
+exec_always --no-startup-id sh -c '[ -w /sys/class/leds/asus::kbd_backlight/kbd_rgb_state ] && echo "1 0 1 0 1" > /sys/class/leds/asus::kbd_backlight/kbd_rgb_state'
+exec_always --no-startup-id pgrep -xf "python3 .*idle-suspend.py" || ~/.config/i3/scripts/idle-suspend.py
+exec --no-startup-id nm-applet
+exec --no-startup-id dunst
+exec --no-startup-id ~/.config/i3/scripts/start-nautilus.sh
+exec --no-startup-id ~/.config/i3/scripts/file-opener.sh --refresh
+exec --no-startup-id $copyq
+exec --no-startup-id $flameshot
+exec --no-startup-id /opt/ghelper/ghelper
+exec --no-startup-id /snap/bin/brave
+exec --no-startup-id vesktop
+#exec --no-startup-id /opt/Pumble/pumble-desktop
+
+# --- Clipboard (CopyQ) & Screenshots (Flameshot) ---
+bindsym Control+Mod1+c exec --no-startup-id $copyq toggle
+for_window [class="(?i)copyq"] floating enable, move position center
+
+bindsym Print exec --no-startup-id $flameshot gui
+bindsym $mod+Shift+s exec --no-startup-id $flameshot full -c
+bindsym Shift+Print exec --no-startup-id maim --select | xclip -selection clipboard -t image/png
+
+
+# --- Volume (PipeWire / WirePlumber) & Brightness ---
+bindsym XF86AudioRaiseVolume exec --no-startup-id ~/.config/i3/scripts/volume.sh --up
+bindsym XF86AudioLowerVolume exec --no-startup-id ~/.config/i3/scripts/volume.sh --down
+bindsym XF86AudioMute exec --no-startup-id ~/.config/i3/scripts/volume.sh --mute
+bindsym XF86AudioMicMute exec --no-startup-id ~/.config/i3/scripts/volume.sh --mic-mute
+
+bindsym XF86MonBrightnessUp exec --no-startup-id ~/.config/i3/scripts/brightness.sh --up
+bindsym XF86MonBrightnessDown exec --no-startup-id ~/.config/i3/scripts/brightness.sh --down
+
+# --- Notifications (dunst) ---
+bindsym $mod+n exec --no-startup-id dunstctl close
+bindsym $mod+Shift+n exec --no-startup-id dunstctl close-all
+bindsym $mod+grave exec --no-startup-id dunstctl history-pop
+bindsym $mod+Shift+grave exec --no-startup-id dunstctl context
+bindsym $mod+Shift+p exec --no-startup-id dunstctl set-paused toggle
+
+# --- Core apps & menus (rofi) ---
+floating_modifier $mod
+tiling_drag modifier titlebar
+
+bindsym $mod+Return exec --no-startup-id ptyxis
+bindsym $mod+Shift+Return exec --no-startup-id alacritty
+bindsym $mod+Shift+q kill
+bindsym $mod+d exec --no-startup-id rofi -config $rofi_cfg -show drun
+bindsym $mod+Shift+d exec --no-startup-id rofi -config $rofi_cfg -show run
+bindsym $mod+Tab exec --no-startup-id rofi -config $rofi_cfg -show window
+bindsym Mod1+space exec --no-startup-id ~/.config/i3/scripts/file-opener.sh
+
+# --- Vim window navigation & movement ---
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# --- Layout & splits ---
+bindsym $mod+b split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym Mod1+Tab layout toggle tabbed split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+# --- Workspaces ---
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+set $ws11 "11"
+set $ws12 "12"
+
+# Pin workspaces to monitors (HDMI-0 = external, DP-2 = laptop)
+workspace $ws1 output HDMI-0 DP-2
+workspace $ws2 output HDMI-0 DP-2
+workspace $ws3 output HDMI-0 DP-2
+workspace $ws4 output HDMI-0 DP-2
+workspace $ws5 output DP-2
+workspace $ws6 output HDMI-0 DP-2
+workspace $ws7 output HDMI-0 DP-2
+workspace $ws8 output HDMI-0 DP-2
+workspace $ws9 output DP-2
+workspace $ws10 output HDMI-0 DP-2
+workspace $ws11 output HDMI-0 DP-2
+workspace $ws12 output HDMI-0 DP-2
+
+assign [class="(?i)nautilus"] $ws1
+assign [class="(?i)brave"] $ws2
+assign [class="(?i)vesktop"] $ws5
+assign [class="(?i)ghelper"] $ws9
+
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+bindsym $mod+minus workspace number $ws11
+bindsym $mod+equal workspace number $ws12
+
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+bindsym $mod+Shift+minus move container to workspace number $ws11
+bindsym $mod+Shift+equal move container to workspace number $ws12
+
+bindsym Control+$mod+h workspace prev
+bindsym Control+$mod+l workspace next
+bindsym Control+$mod+Left workspace prev
+bindsym Control+$mod+Right workspace next
+
+# --- Resize mode (Vim + arrows) ---
+mode "resize" {
+        bindsym h resize shrink width 10 px or 10 ppt
+        bindsym j resize grow height 10 px or 10 ppt
+        bindsym k resize shrink height 10 px or 10 ppt
+        bindsym l resize grow width 10 px or 10 ppt
+
+        bindsym Left resize shrink width 60 px or 60 ppt
+        bindsym Down resize grow height 60 px or 60 ppt
+        bindsym Up resize shrink height 60 px or 60 ppt
+        bindsym Right resize grow width 60 px or 60 ppt
+
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# --- Lock & session control ---
+bindsym $mod+Escape exec --no-startup-id loginctl lock-session
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec --no-startup-id ~/.config/i3/scripts/powermenu.sh --menu
+bindsym $mod+Shift+b exec --no-startup-id ~/.config/i3/scripts/bluetooth.sh --menu
+bindsym $mod+Shift+t exec --no-startup-id ~/.config/i3/scripts/theme.sh --menu

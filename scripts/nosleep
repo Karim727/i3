@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Usage: nosleep <command...>  -- blocks idle suspend while the command runs
+exec systemd-inhibit --what=idle:sleep --who=nosleep --why="long-running: $*" "$@"

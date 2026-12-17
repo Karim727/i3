@@ -1,0 +1,90 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Yaru-dark";
+    font: "AdwaitaMono Nerd Font 10";
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+    drun-display-format: "{name}";
+}
+
+@import "~/.config/i3/themes/current-rofi.rasi"
+
+* {
+    background:       @bg;
+    foreground:       @fg;
+    normal-background: @bg;
+    normal-foreground: @fg;
+    background-color: @bg;
+    text-color:       @fg;
+    border-color:     @accent;
+}
+
+window {
+    background-color: @bg;
+    width: 460px;
+    border: 2px;
+    border-radius: 4px;
+    padding: 12px;
+}
+
+mainbox {
+    spacing: 8px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    text-color: @fg;
+    padding: 8px 10px;
+    border-radius: 4px;
+    children: [ prompt, entry ];
+    spacing: 8px;
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @accent;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg;
+    placeholder: "Search...";
+    placeholder-color: @fg-muted;
+}
+
+listview {
+    border: 0px;
+    lines: 8;
+    scrollbar: false;
+    spacing: 4px;
+}
+
+element {
+    padding: 6px 8px;
+    border-radius: 4px;
+    spacing: 8px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color: @bg-alt;
+}
+
+element-icon {
+    size: 18px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}

@@ -1,0 +1,19 @@
+# Catppuccin Mocha theme for i3, i3blocks, rofi, lockscreen, and Ptyxis
+THEME_ID="catppuccin-mocha"
+THEME_NAME="Catppuccin Mocha"
+
+THEME_BG="#1e1e2e"
+THEME_BG_ALT="#181825"
+THEME_SURFACE="#313244"
+THEME_SEPARATOR="#45475a"
+
+THEME_FG="#cdd6f4"
+THEME_FG_INACTIVE="#a6adc8"
+THEME_MUTED="#6c7086"
+
+THEME_ACCENT="#89b4fa"
+THEME_RED="#f38ba8"
+THEME_GREEN="#a6e3a1"
+THEME_YELLOW="#f9e2af"
+
+PTYXIS_PALETTE="Catppuccin Mocha"

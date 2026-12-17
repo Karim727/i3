@@ -1,0 +1,61 @@
+configuration {
+    modi: "window";
+    show-icons: true;
+    icon-theme: "Yaru-dark";
+    font: "AdwaitaMono Nerd Font 10";
+    display-window: "";
+}
+
+@import "~/.config/i3/themes/current-rofi.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @fg;
+    border-color: @accent;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 80%;
+    background-color: @bg;
+    border: 2px;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+mainbox {
+    children: [ listview ];
+}
+
+listview {
+    layout: horizontal;
+    lines: 6;
+    scrollbar: false;
+    spacing: 12px;
+}
+
+element {
+    orientation: vertical;
+    padding: 16px 8px;
+    spacing: 10px;
+    border-radius: 12px;
+}
+
+element selected.normal, element selected.active, element selected.urgent {
+    background-color: @bg-alt;
+    border: 2px;
+    border-color: @accent;
+    text-color: @fg;
+}
+
+element-icon {
+    size: 96px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    text-color: inherit;
+}
