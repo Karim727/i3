@@ -29,9 +29,9 @@ open_menu() {
         nl_label="Night Light: Off"
     fi
 
-    choice=$(printf "%s\nTheme\nLock\nSuspend\nReboot\nShutdown\nLogout" "$nl_label" | \
+    choice=$(printf "%s\nTheme\nWallpaper\nLock\nSuspend\nReboot\nShutdown\nLogout" "$nl_label" | \
         rofi -config "$ROFI_CFG" -dmenu -i -p "Power" \
-             -theme-str 'window { width: 260px; } listview { lines: 7; }')
+             -theme-str 'window { width: 260px; } listview { lines: 8; }')
 
     case "$choice" in
         "Night Light: "*)
@@ -39,6 +39,9 @@ open_menu() {
             ;;
         Theme)
             exec "${HOME}/.config/i3/scripts/theme.sh" --menu
+            ;;
+        Wallpaper)
+            exec "${HOME}/.config/i3/scripts/wallpaper.sh" --menu
             ;;
         Lock)
             if pgrep -xu "$USER" xss-lock >/dev/null 2>&1; then

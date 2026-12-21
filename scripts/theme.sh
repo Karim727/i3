@@ -19,6 +19,7 @@ CURRENT_ROFI="${THEMES_DIR}/current-rofi.rasi"
 DUNST_CFG="${HOME}/.config/dunst/dunstrc"
 DUNST_DROPIN_DIR="${HOME}/.config/dunst/dunstrc.d"
 CURRENT_DUNST="${DUNST_DROPIN_DIR}/99-theme.conf"
+WALLPAPER_SH="${I3_DIR}/scripts/wallpaper.sh"
 SET_BG="${I3_DIR}/scripts/set-bg.py"
 
 die() {
@@ -94,7 +95,7 @@ client.focused_inactive ${THEME_SURFACE} ${THEME_BG_ALT} ${THEME_FG_INACTIVE} ${
 client.unfocused        ${THEME_SURFACE} ${THEME_BG_ALT} ${THEME_MUTED} ${THEME_SURFACE} ${THEME_SURFACE}
 client.urgent           ${THEME_RED} ${THEME_BG} ${THEME_FG} ${THEME_RED} ${THEME_RED}
 
-exec_always --no-startup-id ~/.config/i3/scripts/set-bg.py "${THEME_BG}"
+exec_always --no-startup-id ~/.config/i3/scripts/wallpaper.sh --apply
 EOF
     else
         write_atomic "$CURRENT_I3" <<EOF
@@ -107,7 +108,7 @@ client.focused_inactive ${THEME_SURFACE} ${THEME_BG_ALT} ${THEME_FG_INACTIVE} ${
 client.unfocused        ${THEME_SURFACE} ${THEME_BG_ALT} ${THEME_MUTED} ${THEME_SURFACE} ${THEME_SURFACE}
 client.urgent           ${THEME_RED} ${THEME_BG} ${THEME_FG} ${THEME_RED} ${THEME_RED}
 
-exec_always --no-startup-id ~/.config/i3/scripts/set-bg.py "${THEME_BG}"
+exec_always --no-startup-id ~/.config/i3/scripts/wallpaper.sh --apply
 
 bar {
         position bottom
@@ -207,7 +208,9 @@ EOF
     fi
 
     if [ -n "${DISPLAY:-}" ]; then
-        if [ -x "$SET_BG" ]; then
+        if [ -x "$WALLPAPER_SH" ]; then
+            "$WALLPAPER_SH" --apply 2>/dev/null || true
+        elif [ -x "$SET_BG" ]; then
             "$SET_BG" "$THEME_BG" 2>/dev/null || true
         elif command -v xsetroot >/dev/null 2>&1; then
             xsetroot -solid "$THEME_BG" 2>/dev/null || true

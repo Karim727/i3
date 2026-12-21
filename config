@@ -17,7 +17,7 @@ default_floating_border pixel 2
 hide_edge_borders none
 gaps inner 6
 gaps outer 2
-gaps bottom 43
+smart_gaps on
 for_window [class="(?i)flameshot"] border none
 
 # Theme colors, root background, and bar colors are managed by ~/.config/i3/scripts/theme.sh
@@ -210,3 +210,4 @@ bindsym $mod+Shift+r restart
 bindsym $mod+Shift+e exec --no-startup-id ~/.config/i3/scripts/powermenu.sh --menu
 bindsym $mod+Shift+b exec --no-startup-id ~/.config/i3/scripts/bluetooth.sh --menu
 bindsym $mod+Shift+t exec --no-startup-id ~/.config/i3/scripts/theme.sh --menu
+bindsym $mod+Shift+w exec --no-startup-id ~/.config/i3/scripts/wallpaper.sh --menu

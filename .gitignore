@@ -3,6 +3,8 @@ themes/current.sh
 themes/current-i3.conf
 themes/current-polybar.ini
 themes/current-rofi.rasi
+themes/current-wallpaper
+themes/current-wallpaper-mode
 
 # Python bytecode
 __pycache__/
