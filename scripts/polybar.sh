@@ -3,6 +3,15 @@
 
 set -u
 
+if [ "${1:-}" = "--toggle" ]; then
+    if pgrep -xu "$USER" polybar >/dev/null 2>&1 && command -v polybar-msg >/dev/null 2>&1; then
+        polybar-msg cmd toggle >/dev/null 2>&1 || true
+    elif command -v i3-msg >/dev/null 2>&1; then
+        i3-msg bar mode toggle >/dev/null 2>&1 || true
+    fi
+    exit 0
+fi
+
 command -v polybar >/dev/null 2>&1 || exit 0
 
 CFG="${HOME}/.config/i3/polybar.ini"

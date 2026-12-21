@@ -50,7 +50,6 @@ exec --no-startup-id /opt/ghelper/ghelper
 exec --no-startup-id /snap/bin/brave
 exec --no-startup-id vesktop
 #exec --no-startup-id /opt/Pumble/pumble-desktop
-
 # --- Clipboard (CopyQ) & Screenshots (Flameshot) ---
 bindsym Control+Mod1+c exec --no-startup-id $copyq toggle
 for_window [class="(?i)copyq"] floating enable, move position center
@@ -146,8 +145,8 @@ workspace $ws7 output HDMI-0 DP-2
 workspace $ws8 output HDMI-0 DP-2
 workspace $ws9 output DP-2
 workspace $ws10 output HDMI-0 DP-2
-workspace $ws11 output HDMI-0 DP-2
-workspace $ws12 output HDMI-0 DP-2
+workspace $ws11 output
+workspace $ws12 output
 
 assign [class="(?i)nautilus"] $ws1
 assign [class="(?i)brave"] $ws2
@@ -211,3 +210,4 @@ bindsym $mod+Shift+e exec --no-startup-id ~/.config/i3/scripts/powermenu.sh --me
 bindsym $mod+Shift+b exec --no-startup-id ~/.config/i3/scripts/bluetooth.sh --menu
 bindsym $mod+Shift+t exec --no-startup-id ~/.config/i3/scripts/theme.sh --menu
 bindsym $mod+Shift+w exec --no-startup-id ~/.config/i3/scripts/wallpaper.sh --menu
+bindsym Control+$mod+b exec --no-startup-id ~/.config/i3/scripts/polybar.sh --toggle
