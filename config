@@ -18,6 +18,7 @@ hide_edge_borders none
 gaps inner 6
 gaps outer 2
 smart_gaps on
+for_window [class=".*"] border pixel 2
 for_window [class="(?i)flameshot"] border none
 
 # Theme colors, root background, and bar colors are managed by ~/.config/i3/scripts/theme.sh
